@@ -22,6 +22,18 @@ void decode_nested_string() {
     (void)result;
 }
 
+void raise_modular_power() {
+    long long base = 3, exponent = 200, modulus = 1000003;
+    long long result = 1 % modulus;
+    base %= modulus;
+    while (exponent > 0) {
+        if (exponent & 1) result = result * base % modulus;
+        base = base * base % modulus;
+        exponent >>= 1;
+    }
+    (void)result;
+}
+
 void count_spaces() {
     std::string text = "a b  c   d";
     int spaces = 0;
@@ -29,6 +41,13 @@ void count_spaces() {
         if (text[i] == ' ') spaces += 1;
     }
     (void)spaces;
+}
+
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
 }
 
 }
